@@ -1,0 +1,4 @@
+Bilal;Admin;D123456;bilal123
+mehdi;lahmidi;d456123;mhdi123
+omar;elharrif;d789456;omar987
+yassine;chaib;d123456;yassine123

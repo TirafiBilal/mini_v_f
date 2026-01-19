@@ -1,0 +1,204 @@
+﻿<Page x:Class="cars.pages.AddCarPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Ajouter Voiture"
+      FontFamily="Segoe UI">
+
+    <Page.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="AddCard" 
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" 
+                                     From="100" To="0" BeginTime="0:0:0.1" Duration="0:0:0.7">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="AddCard" 
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" 
+                                     From="0.9" To="1" BeginTime="0:0:0.1" Duration="0:0:0.6">
+                        <DoubleAnimation.EasingFunction>
+                            <BackEase Amplitude="0.3" EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="AddCard" 
+                                     Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" 
+                                     From="0.9" To="1" BeginTime="0:0:0.1" Duration="0:0:0.6">
+                        <DoubleAnimation.EasingFunction>
+                            <BackEase Amplitude="0.3" EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="AddCard" Storyboard.TargetProperty="Opacity" From="0" To="1" BeginTime="0:0:0.1" Duration="0:0:0.5"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Page.Triggers>
+
+    <Page.Resources>
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4" Padding="10,5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E0E0E0"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernInputStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Background" Value="#F9F9F9"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#2575FC"/>
+                                <Setter Property="Background" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernComboStyle" TargetType="ComboBox">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Background" Value="#F9F9F9"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="#F5F7FA">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" x:Name="TopNav" Panel.ZIndex="100" Background="White">
+            <Grid.Effect>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.05"/>
+            </Grid.Effect>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="⬅" Click="Nav_Back_Click" Style="{StaticResource NavButtonStyle}" FontSize="18" Margin="20,0,0,0"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="🏠 CATÉGORIES" Click="Nav_Home_Click" Style="{StaticResource NavButtonStyle}"/>
+                <Button Content="📋 MES LOCATIONS" Click="Nav_History_Click" Style="{StaticResource NavButtonStyle}"/>
+                <Button Content="➕ AJOUTER VOITURE" Style="{StaticResource NavButtonStyle}" Foreground="#2575FC" BorderBrush="#2575FC" BorderThickness="0,0,0,2"/>
+                <Button Content="📊 DASHBOARD" Click="Nav_Stats_Click" Style="{StaticResource NavButtonStyle}"/>
+
+                <Button x:Name="BtnAdmin" Content="👥 SUPER ADMIN" Click="Nav_Admin_Click" Style="{StaticResource NavButtonStyle}" Visibility="Collapsed" Background="#33e74c3c" Foreground="White"/>
+            </StackPanel>
+
+            <Button Grid.Column="2" Content="❌ Déconnexion" Click="Nav_Logout_Click" Style="{StaticResource NavButtonStyle}" Foreground="#FF6B6B" Margin="0,0,20,0"/>
+        </Grid>
+
+        <Border Grid.Row="1" x:Name="AddCard" Background="White" CornerRadius="15" Margin="50,40,50,50" Padding="40" 
+                VerticalAlignment="Center" HorizontalAlignment="Center" Width="500" MaxHeight="650"
+                RenderTransformOrigin="0.5,0.5" Opacity="0">
+
+            <Border.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform ScaleX="0.9" ScaleY="0.9"/>
+                    <TranslateTransform Y="100"/>
+                </TransformGroup>
+            </Border.RenderTransform>
+
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="25" ShadowDepth="5" Opacity="0.08" Color="Black"/>
+            </Border.Effect>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="NOUVEAU VÉHICULE" FontSize="24" FontWeight="Bold" Foreground="#333" Margin="0,0,0,30" HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="MARQUE (ex: Peugeot)" FontSize="12" Foreground="#555" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <TextBox x:Name="MarqueBox" Style="{StaticResource ModernInputStyle}"/>
+
+                    <TextBlock Text="MODÈLE (ex: 208)" FontSize="12" Foreground="#555" FontWeight="Bold" Margin="0,15,0,8"/>
+                    <TextBox x:Name="ModeleBox" Style="{StaticResource ModernInputStyle}"/>
+
+                    <TextBlock Text="CATÉGORIE" FontSize="12" Foreground="#555" FontWeight="Bold" Margin="0,15,0,8"/>
+                    <ComboBox x:Name="CatCombo" Style="{StaticResource ModernComboStyle}" Padding="10">
+                        <ComboBoxItem Content="Economique"/>
+                        <ComboBoxItem Content="Classique"/>
+                        <ComboBoxItem Content="Premium"/>
+                    </ComboBox>
+
+                    <TextBlock Text="STOCK INITIAL" FontSize="12" Foreground="#555" FontWeight="Bold" Margin="0,15,0,8"/>
+                    <TextBox x:Name="StockBox" Text="1" Style="{StaticResource ModernInputStyle}"/>
+
+                    <TextBlock Text="IMAGE DU VÉHICULE" FontSize="12" Foreground="#555" FontWeight="Bold" Margin="0,15,0,8"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="PARCOURIR..." Click="Browse_Click" 
+                                Background="#E0E0E0" Foreground="#333" FontWeight="Bold" 
+                                Width="120" Height="40" BorderThickness="0" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#D0D0D0"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <TextBlock x:Name="ImageStatusText" Text="Aucune image sélectionnée" Foreground="#888" VerticalAlignment="Center" Margin="15,0,0,0" FontStyle="Italic"/>
+                    </StackPanel>
+
+                    <Button Content="ENREGISTRER" Click="AddCar_Click" 
+                            Background="#2575FC" Foreground="White" FontSize="16" FontWeight="Bold" 
+                            Height="50" Margin="0,30,0,10" Cursor="Hand" BorderThickness="0">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#1A5FDB"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

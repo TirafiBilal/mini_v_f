@@ -1,0 +1,3 @@
+Economique;55
+Classique;55
+Premium;55
